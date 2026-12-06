@@ -277,8 +277,8 @@ def rank_snapshot(snap):
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     try:
         names = sorted(os.listdir(in_dir))
